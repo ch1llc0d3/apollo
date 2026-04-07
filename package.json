@@ -1,0 +1,9 @@
+{
+  "name": "apollo-the-rocket",
+  "private": true,
+  "description": "Juego web estático (Phaser 3). Sin backend.",
+  "scripts": {
+    "start": "npx --yes serve . -l 5173",
+    "dev": "npx --yes serve . -l 5173"
+  }
+}

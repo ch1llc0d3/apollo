@@ -104,7 +104,7 @@ class MainScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setDepth(10);
-    title.setShadow(0, 2, '#4a2060', 4, true, true);
+    title.setShadow(0, 2, 0x4a2060, 6, false, true);
 
     this.scoreText = this.add
       .text(width / 2, 76, '0', {
@@ -186,7 +186,7 @@ class MainScene extends Phaser.Scene {
       speedY: { min: 40, max: 160 },
       scale: { start: 0.45, end: 0 },
       alpha: { start: 0.55, end: 0 },
-      blendMode: 'ADD',
+      blendMode: Phaser.BlendModes.ADD,
       emitting: false,
       tint: [0xffaa77, 0xffcc99, 0xff8844],
     });
@@ -201,6 +201,7 @@ class MainScene extends Phaser.Scene {
       alpha: { start: 0.9, end: 0 },
       gravityY: 120,
       emitting: false,
+      blendMode: Phaser.BlendModes.NORMAL,
       tint: [0xc45c3e, 0xffc233, 0xffffff, 0x8b4545],
     });
     this.debris.setDepth(15);
@@ -236,9 +237,9 @@ class MainScene extends Phaser.Scene {
         Phaser.Math.Between(0, height),
         'star'
       );
-      s.setScale(Phaser.FloatBetween(0.25, 0.65));
-      s.setAlpha(Phaser.FloatBetween(0.15, 0.45));
-      s.starSpeed = Phaser.FloatBetween(18, 45);
+      s.setScale(Phaser.Math.FloatBetween(0.25, 0.65));
+      s.setAlpha(Phaser.Math.FloatBetween(0.15, 0.45));
+      s.starSpeed = Phaser.Math.FloatBetween(18, 45);
       s.setTint(0xaaccff);
       this.starsBack.add(s);
     }
@@ -250,9 +251,9 @@ class MainScene extends Phaser.Scene {
         Phaser.Math.Between(0, height),
         'star'
       );
-      s.setScale(Phaser.FloatBetween(0.5, 1.1));
-      s.setAlpha(Phaser.FloatBetween(0.35, 0.95));
-      s.starSpeed = Phaser.FloatBetween(55, 130);
+      s.setScale(Phaser.Math.FloatBetween(0.5, 1.1));
+      s.setAlpha(Phaser.Math.FloatBetween(0.35, 0.95));
+      s.starSpeed = Phaser.Math.FloatBetween(55, 130);
       this.starsFront.add(s);
     }
   }
@@ -351,10 +352,8 @@ class MainScene extends Phaser.Scene {
     const vy = 130 + this.difficulty * 38 + Phaser.Math.Between(0, 70);
     obs.body.setVelocityY(vy);
     obs.body.setAllowGravity(false);
-    obs.spin = Phaser.FloatBetween(-2.2, 2.2) * (kind === 1 ? 1.8 : 1);
+    obs.spin = Phaser.Math.FloatBetween(-2.2, 2.2) * (kind === 1 ? 1.8 : 1);
     this.obstacles.add(obs);
-
-    this.spawnTimer.delay = Math.max(320, 880 - this.difficulty * 42);
   }
 
   update(time, delta) {
@@ -447,10 +446,10 @@ class MainScene extends Phaser.Scene {
     const g = this.player.engineGlow;
     g.clear();
     const h = 24 + thrust * 40;
-    const alpha = 0.15 + thrust * 0.35;
-    g.fillGradientStyle(0xff8844, 0xff4422, 0xffaa66, 0xff6600, alpha * 0.6);
+    const alpha = 0.2 + thrust * 0.4;
+    g.fillStyle(0xff6622, alpha * 0.85);
     g.fillTriangle(x - 14, y, x + 14, y, x, y + h);
-    g.fillStyle(0xffffaa, alpha);
+    g.fillStyle(0xffcc66, alpha);
     g.fillTriangle(x - 6, y + 2, x + 6, y + 2, x, y + h * 0.65);
   }
 
@@ -610,4 +609,6 @@ const config = {
   roundPixels: false,
 };
 
-new Phaser.Game(config);
+if (typeof Phaser !== 'undefined') {
+  new Phaser.Game(config);
+}

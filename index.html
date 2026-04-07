@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0d0820" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Apollo the Rocket</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,11 +26,40 @@
       width: 100%;
       height: 100%;
     }
+    #boot-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      padding: 1.25rem;
+      background: #1a0a12;
+      color: #ffb0b0;
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      z-index: 99999;
+      overflow: auto;
+    }
   </style>
 </head>
 <body>
+  <div id="boot-error"></div>
   <div id="game-container"></div>
-  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <script>
+    window.addEventListener('error', function (e) {
+      var el = document.getElementById('boot-error');
+      if (!el) return;
+      el.style.display = 'block';
+      el.textContent = (e.message || 'Error') + '\n\n' + (e.filename || '') + ':' + (e.lineno || '?') + '\n\nSi ves esto, abre la consola (F12) y copia el mensaje.';
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js" crossorigin="anonymous"></script>
+  <script>
+    if (typeof Phaser === 'undefined') {
+      document.getElementById('boot-error').style.display = 'block';
+      document.getElementById('boot-error').textContent =
+        'Phaser no cargó (red bloqueada o CDN caído). Conecta internet o sirve el juego con un servidor HTTP local, no abras index.html como archivo suelto.';
+    }
+  </script>
   <script src="game.js"></script>
 </body>
 </html>
